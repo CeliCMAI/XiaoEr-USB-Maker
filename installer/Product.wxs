@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WiX v4+ source - builds XiaoEr-USB-Maker-<version>.msi (see Build-Installer.ps1) -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="XiaoEr USB-Maker"
+           Manufacturer="NEKOFLY"
+           Version="$(var.AppVersion)"
+           UpgradeCode="A3C9D6E2-7B14-4F58-8E0D-2C5B91F7A640"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of XiaoEr USB-Maker is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="XiaoEr USB-Maker" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="XiaoEr USB-Maker" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="XiaoEr USB-Maker" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="MainExe">
+        <File Id="MainExeFile" Name="XiaoEr USB-Maker.exe" Source="$(var.ExePath)" KeyPath="yes" />
+      </Component>
+      <Component Id="IconFile">
+        <File Id="IconFileFile" Name="icon.ico" Source="$(var.IconPath)" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="AppMenuFolder">
+      <Shortcut Id="StartShortcut" Name="XiaoEr USB-Maker"
+                Target="[INSTALLFOLDER]XiaoEr USB-Maker.exe"
+                WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.ico" />
+      <RemoveFolder Id="RmAppMenu" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\NEKOFLY\XiaoEr USB-Maker" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder">
+      <Shortcut Id="DeskShortcut" Name="XiaoEr USB-Maker"
+                Target="[INSTALLFOLDER]XiaoEr USB-Maker.exe"
+                WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.ico" />
+      <RegistryValue Root="HKLM" Key="Software\NEKOFLY\XiaoEr USB-Maker" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

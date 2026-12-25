@@ -1,0 +1,8 @@
+# build output (rebuild with Build.bat / Build-Installer.bat)
+*.exe
+dist/
+*.msi
+*.wixpdb
+*.log
+obj/
+bin/
