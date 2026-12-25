@@ -40,7 +40,7 @@ try {
         product      = 'XiaoEr USB-Maker'
         company      = 'NEKOFLY'
         copyright    = 'Power by NEKOFLY'
-        version      = '2.4.1.0'
+        version      = '3.0.0.0'
     }
     $icon = Join-Path $PSScriptRoot 'icon.ico'
     if (Test-Path $icon) { $opts.iconFile = $icon }

@@ -1,7 +1,7 @@
 ; Inno Setup script - builds XiaoEr-USB-Maker-Setup-<version>.exe
 ; Compiled by Build-Installer.ps1 (passes /DAppVersion=... and /DOutDir=...)
 #ifndef AppVersion
-  #define AppVersion "2.4.1"
+  #define AppVersion "3.0.0"
 #endif
 #ifndef OutDir
   #define OutDir "..\dist"

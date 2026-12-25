@@ -1089,7 +1089,7 @@ $picLogo.Image = $logoImg
 $picLogo.SizeMode = 'Zoom'
 $picLogo.BackColor = [Drawing.Color]::Transparent
 New-Label 'XiaoEr USB-Maker' 112 32 0 'Text' $form $fontTitle | Out-Null
-New-Label 'Bootable Windows USB for little geniuses  (v2.4.1)' 114 70 600 'Dim' $form $fontSub | Out-Null
+New-Label 'Bootable Windows USB for little geniuses  (v3.0.0)' 114 70 600 'Dim' $form $fontSub | Out-Null
 
 # ---------------------------------------------------------------- target (left card)
 New-Label 'USB drive' 52 130 0 'Text' $form $fontLabel | Out-Null

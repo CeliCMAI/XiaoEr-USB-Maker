@@ -7,7 +7,7 @@ param([ValidateSet('exe','msi','both')][string]$Type = 'both')
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$Version = '2.4.1'            # keep in sync with Build.ps1 (2.4.1.0)
+$Version = '3.0.0'            # keep in sync with Build.ps1 (3.0.0.0)
 $exe  = Join-Path $PSScriptRoot 'XiaoEr USB-Maker.exe'
 $icon = Join-Path $PSScriptRoot 'icon.ico'
 $dist = Join-Path $PSScriptRoot 'dist'
